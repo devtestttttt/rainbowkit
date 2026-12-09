@@ -1,4 +1,4 @@
-import { type Connector, useConnect } from 'wagmi';
+import { type Connector, useConfig, useConnect } from 'wagmi';
 import { useWalletConnectOpenState } from '../components/RainbowKitProvider/ModalContext';
 import {
   useInitialChainId,
@@ -36,6 +36,7 @@ export interface WalletConnector extends WalletInstance {
 export function useWalletConnectors(
   mergeEIP6963WithRkConnectors = false,
 ): WalletConnector[] {
+  const announced = useConfig()._internal.mipd?.getProviders();
   const rainbowKitChains = useRainbowKitChains();
   const intialChainId = useInitialChainId();
   const { connectAsync, connectors: defaultConnectors_untyped } = useConnect();
@@ -141,8 +142,13 @@ export function useWalletConnectors(
     .filter((wallet) => {
       if (!mergeEIP6963WithRkConnectors) return true;
 
+      const announcedProvider =
+        wallet.legacyProvider &&
+        announced?.find(({ provider }) => provider === wallet.legacyProvider);
       const existsInEIP6963Connectors = eip6963Connectors.some(
-        (eip6963) => eip6963.id === wallet.rdns,
+        (eip6963) =>
+          eip6963.id === wallet.rdns ||
+          eip6963.id === announcedProvider?.info.rdns,
       );
 
       return !existsInEIP6963Connectors;

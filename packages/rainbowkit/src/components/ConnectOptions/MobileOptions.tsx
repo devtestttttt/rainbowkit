@@ -171,6 +171,7 @@ export function WalletButton({
             borderRadius="13"
             boxShadow="walletLogo"
             height="60"
+            useAsImage={!wallet.isRainbowKitConnector}
             src={iconUrl}
             width="60"
           />
@@ -209,9 +210,7 @@ enum MobileWalletStep {
 
 export function MobileOptions({ onClose }: { onClose: () => void }) {
   const titleId = 'rk_connect_title';
-  const wallets = useWalletConnectors().filter(
-    (wallet) => wallet.isRainbowKitConnector,
-  );
+  const wallets = useWalletConnectors(true);
   const { disclaimer: Disclaimer, learnMoreUrl } = useContext(AppContext);
 
   let headerLabel = null;

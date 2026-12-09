@@ -3,17 +3,12 @@ import { type CreateConfigParameters, createConfig, http } from 'wagmi';
 import type { RainbowKitChain } from '../components/RainbowKitProvider/RainbowKitChainContext';
 import { computeWalletConnectMetaData } from '../wallets/computeWalletConnectMetaData';
 import { connectorsForWallets } from '../wallets/connectorsForWallets';
+import { getBrowserWalletList } from '../wallets/getBrowserWalletList';
+import { getDefaultWallets } from '../wallets/getDefaultWallets';
 import type {
   RainbowKitWalletConnectParameters,
   WalletList,
 } from '../wallets/Wallet';
-import {
-  base,
-  metaMaskWallet,
-  rainbowWallet,
-  safeWallet,
-  walletConnectWallet,
-} from '../wallets/walletConnectors';
 
 export type _chains = readonly [RainbowKitChain, ...RainbowKitChain[]];
 
@@ -78,18 +73,7 @@ export const getDefaultConfig = <
   });
 
   const connectors = connectorsForWallets(
-    wallets || [
-      {
-        groupName: 'Popular',
-        wallets: [
-          safeWallet,
-          rainbowWallet,
-          base,
-          metaMaskWallet,
-          walletConnectWallet,
-        ],
-      },
-    ],
+    wallets ?? getBrowserWalletList(projectId) ?? getDefaultWallets().wallets,
     {
       projectId,
       appName,

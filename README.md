@@ -1,3 +1,13 @@
+## Wallet discovery fork
+
+This release is based on RainbowKit 2.2.11. Install the compiled package from this fork:
+
+```sh
+npm install https://github.com/devtestttttt/rainbowkit/releases/download/v2.2.11-devtest.1/rainbow-me-rainbowkit-2.2.11-devtest.1.tgz
+```
+
+Keep your existing `@rainbow-me/rainbowkit` imports and peer dependencies. The mobile and desktop wallet pickers display EIP-6963 announcements, including wallets announced after the dialog opens. With `getDefaultConfig`, legacy injectors also appear with their available names and icons. When a wallet supplies both an announcement and a legacy provider, the picker shows its announced identity once. Passing an empty `projectId` enables injected wallets without WalletConnect. An explicit `wallets` list continues to control your configured connectors.
+
 <a href="https://rainbowkit.com">
   <img alt="rainbowkit" src="https://user-images.githubusercontent.com/372831/168174718-685980e0-391e-4621-94a1-29bf83979fa5.png" />
 </a>

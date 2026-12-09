@@ -1,6 +1,6 @@
 {
   "name": "@rainbow-me/rainbowkit",
-  "version": "2.2.11",
+  "version": "2.2.11-devtest.1",
   "description": "The best way to connect a wallet",
   "files": [
     "dist",
@@ -77,7 +77,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/rainbow-me/rainbowkit.git",
+    "url": "git+https://github.com/devtestttttt/rainbowkit.git",
     "directory": "packages/rainbowkit"
   }
 }

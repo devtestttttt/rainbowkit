@@ -132,4 +132,7 @@ export type WagmiConnectorInstance = Connector & {
 
 // This will be the wallet instance we will return
 // in the rainbowkit connect modal
-export type WalletInstance = Connector & RainbowKitDetails;
+export type WalletInstance = Connector &
+  RainbowKitDetails & {
+    legacyProvider?: object;
+  };

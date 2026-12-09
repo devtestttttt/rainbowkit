@@ -97,6 +97,7 @@ function createInjectedConnector(provider?: any): CreateConnector {
     return createConnector((config) => ({
       // Spread the injectedConfig object, which may be empty or contain the target function
       ...injected(injectedConfig)(config),
+      legacyProvider: provider,
       ...walletDetails,
     }));
   };
